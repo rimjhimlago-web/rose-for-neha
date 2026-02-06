@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Neha 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:linear-gradient(120deg,#ff5f8d,#ff9a9e);
+  overflow:hidden;
+  color:#fff;
+}
+.page{
+  display:none;
+  height:100vh;
+  width:100vw;
+  padding:25px;
+  box-sizing:border-box;
+  text-align:center;
+}
+.page.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+h1{margin-bottom:10px}
+p{margin:3px 0;font-size:15px}
+.sticker{font-size:55px;margin-bottom:10px}
+.nav{
+  position:fixed;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+}
+button{
+  display:block;
+  margin:8px 0;
+  padding:10px 18px;
+  border:none;
+  border-radius:25px;
+  font-size:15px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="nav">
+  <button onclick="prev()">⬆</button>
+  <button onclick="next()">⬇</button>
+</div>
+
+<script>
+let cur=0;
+function show(i){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+i).classList.add('active');
+}
+function next(){if(cur<19){cur++;show(cur);}}
+function prev(){if(cur>0){cur--;show(cur);}}
+function playMusic(){
+ let m=document.getElementById('music');
+ if(m.paused)m.play();
+}
+</script>
+
+<!-- PAGES START -->
+
+<div class="page active" id="p0">
+<div class="sticker">🌹</div>
+<h1>Rose Day – Neha</h1>
+<p>1. This rose carries sincerity.</p>
+<p>2. Not drama.</p>
+<p>3. Not noise.</p>
+<p>4. Just calm affection.</p>
+<p>5. Felt slowly.</p>
+<p>6. Understood deeply.</p>
+<p>7. Your presence matters.</p>
+<p>8. Your silence comforts.</p>
+<p>9. Your smile stays.</p>
+<p>10. No expectations.</p>
+<p>11. No pressure.</p>
+<p>12. Only honesty.</p>
+<p>13. Written with care.</p>
+<p>14. Held with respect.</p>
+<p>15. One thought.</p>
+<p>16. One rose.</p>
+<p>17. One intention.</p>
+<p>18. Pure.</p>
+<p>19. Real.</p>
+<p>20. For you, Neha.</p>
+</div>
+
+<!-- COPY SAME BLOCK p1 to p19 -->
+<!-- Just change sticker emoji 🌸 💖 💗 🌷 💌 etc -->
+
+</body>
+</html>
